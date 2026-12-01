@@ -10,6 +10,77 @@ void voltar(int* op) {
     scanf("%d", op);
 }
 
+// função de salvar em bancos de dados
+void salvar_usuario(char nome[], char senha[]) {
+    FILE *arquivo = fopen("usuarios.txt", "a");
+
+    if (arquivo == NULL) {
+        printf("Erro ao abrir o arquivo!\n");
+        return;
+    }
+
+    fprintf(arquivo, "%s;%s\n", nome, senha);
+
+    fclose(arquivo);
+}
+
+int verificar_usuario(char nome[], char senha[]) {
+
+
+    FILE *arquivo = fopen("usuarios.txt", "r");
+
+    if (arquivo == NULL) {
+        printf("Erro ao abrir banco de dados!");
+        return 0;
+    }
+
+    char linha[80];
+    char *separador;
+
+    while (fgets(linha, sizeof(linha), arquivo) != NULL) {
+
+        separador = strchr(linha, ';');
+
+        if (separador == NULL) {
+            continue;
+        }
+
+        *separador = '\0';
+
+        char *senha_salva = separador + 1;
+
+        senha_salva[strcspn(senha_salva, "\n")] = '\0';
+
+        if (strcmp(nome, linha) == 0 &&
+            strcmp(senha, senha_salva) == 0) {
+
+            fclose(arquivo);
+            return 1;
+        }
+    }
+
+    fclose(arquivo);
+    return 0;
+}
+int existe_cadastro() {
+
+    FILE *arquivo = fopen("usuarios.txt", "r");
+
+    if (arquivo == NULL) {
+        return 0;
+    }
+
+    int caractere = fgetc(arquivo);
+
+    fclose(arquivo);
+
+    if (caractere == EOF) {
+        return 0;
+    }
+
+    return 1;
+}
+
 int main(){
 
  setlocale(LC_ALL, "Portuguese");
@@ -22,7 +93,6 @@ char senha2[51];
 int escolha[3];
 int c;
 int cadastro_valido = 1;
-int cadastrado = 0;
 int tentativas = 0;
 int block = 0;
 char confirmar_senha[51];
@@ -53,7 +123,6 @@ if (strlen(nome) > 20) {
 printf("String muito grande");
 nome[0] = '\0';
 cadastro_valido = 0;
-cadastrado = 0;
 while ((c = getchar()) != '\n' && c != EOF) {
     // descarta os caracteres restantes
 }
@@ -72,7 +141,7 @@ confirmar_nome[strcspn(confirmar_nome, "\n")] = '\0';
 if(strcmp(confirmar_nome, nome) != 0){
   printf("Erro o nome não é igual");
  cadastro_valido = 0;
-    cadastrado = 0;
+
   voltar(&escolha[1]);
 }else{
 
@@ -86,7 +155,6 @@ if (strlen(senha) > 50) {
 printf("String muito grande");
 senha[0] = '\0';
 cadastro_valido = 0;
-cadastrado = 0;
 while ((c = getchar()) != '\n' && c != EOF) {
     // descarta os caracteres restantes
 }
@@ -106,10 +174,11 @@ confirmar_senha[strcspn(confirmar_senha, "\n")] = '\0';
 if(strcmp(confirmar_senha, senha) != 0){
     printf("\nA senhas não são iguais");
      cadastro_valido = 0;
-    cadastrado = 0;
+
 }else{
     printf("Cadastro concluído!");
-    cadastrado = 1;
+
+    salvar_usuario(nome, senha);
 }
 
 voltar(&escolha[1]);
@@ -124,6 +193,11 @@ break;
 //login
 case 2:{
 
+if(existe_cadastro() == 0){
+    printf("Nenhum usuário encontrado");
+    voltar(&escolha[1]);
+}else{
+
 if(tentativas > 3 && block == 0){
         block++;
 
@@ -134,42 +208,28 @@ if(block == 1){
     getchar();
 }else{
 
-if(cadastrado == 0){
-    printf("Erro você ainda não cadastrou");
 
-    voltar(&escolha[1]);
-
-}
-else {
 
 printf("Digite seu nome: ");
 fgets(nome2, sizeof(nome2), stdin);
-
 nome2[strcspn(nome2, "\n")] = '\0';
+
+system("cls");
 
 
 printf("Digite sua senha: ");
 fgets(senha2, sizeof(senha2), stdin);
-
 senha2[strcspn(senha2, "\n")] = '\0';
 
-if (strcmp(nome2, nome) == 0 &&
-    strcmp(senha2, senha) == 0) {
 
-    printf("Acesso concedido!");
-tentativas = 0;
+if(verificar_usuario(nome2, senha2) == 1){
+    printf("Acesso concedido");
+    tentativas = 0;
 
 }else{
 printf("Acesso negado");
 tentativas++;
 }
-
-
-while ((c = getchar()) != '\n' && c != EOF) {
-    // descarta os caracteres restantes
-}
-voltar(&escolha[1]);
-
 }
 }
 }// case 2

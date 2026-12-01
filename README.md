@@ -1,63 +1,34 @@
-# cadastro-login-c
-Sistema de cadastro e login desenvolvido em C, com validação de dados e comparação de strings
-
 # Sistema de Cadastro e Login em C
 
-Um projeto desenvolvido em **C** com o objetivo de praticar conceitos fundamentais da linguagem, como manipulação de strings, estruturas condicionais, funções e validação de dados.
+Projeto desenvolvido em linguagem C para praticar conceitos fundamentais de programação, manipulação de arquivos e tratamento de strings.
 
 ## Funcionalidades
 
-- Cadastro de usuário.
-- Criação de senha.
-- Login com verificação de credenciais.
-- Comparação de strings utilizando `strcmp()`.
-- Validação do tamanho dos dados.
-- Menu interativo no terminal.
+- Cadastro de usuários.
+- Criação e confirmação de senhas.
+- Validação de dados de entrada.
+- Autenticação por nome de usuário e senha.
+- Armazenamento de usuários em arquivos `.txt`.
+- Verificação de credenciais cadastradas.
+- Controle de tentativas de login.
 
 ## Tecnologias utilizadas
 
 - Linguagem C
 - Biblioteca `stdio.h`
-- Biblioteca `stdlib.h`
 - Biblioteca `string.h`
-- Biblioteca `locale.h`
+- Makefile
 
-## Como executar
+## Próximas atualizações
 
-Compile o código utilizando GCC:
-
-```bash
-gcc main.c -o cadastro
-```
-
-Execute no Windows:
-
-```bash
-cadastro.exe
-```
-
-No Linux:
-
-```bash
-./cadastro
-```
-
-**Observação:** o código atual utiliza `system("cls")`, que é específico do Windows. Essa parte precisa ser adaptada para funcionar corretamente no Linux.
-
-## Limitações atuais
-
-- Os dados ficam armazenados apenas na memória durante a execução.
-- As senhas são armazenadas sem criptografia.
-- O sistema ainda possui limitações no tratamento de entradas inválidas.
-
-Este projeto é educacional e não deve ser utilizado como sistema real de autenticação.
+- Implementação de hashing seguro de senhas com salt.
+- Melhorias na segurança do armazenamento de credenciais.
+- Prevenção de nomes de usuário duplicados.
+- Aprimoramento do sistema de autenticação.
+- Melhor tratamento de erros e entradas inválidas.
 
 ## Objetivo
 
-Praticar programação em C, desenvolver raciocínio lógico e compreender melhor a manipulação de dados e strings.
+Consolidar conhecimentos em programação C por meio do desenvolvimento de um sistema funcional de cadastro e autenticação.
 
----
-
-**Status:** Em desenvolvimento.
-
-**Linguagem:** C.
+**Observação:** Este é um projeto educacional. Atualmente, as senhas são armazenadas em texto simples. Não utilize o sistema para proteger contas ou informações reais.
